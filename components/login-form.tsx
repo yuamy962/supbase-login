@@ -93,6 +93,16 @@ export function LoginForm({
                 {isLoading ? "Logging in..." : "Login"}
               </Button>
             </div>
+            <div className="mt-6 flex flex-col gap-3">
+              <div className="text-center text-xs text-muted-foreground">
+                或者使用 GitHub 登录
+              </div>
+              <Button asChild variant="outline" className="w-full">
+                <Link href="/auth/github?next=/protected">
+                  Continue with GitHub
+                </Link>
+              </Button>
+            </div>
             <div className="mt-4 text-center text-sm">
               Don&apos;t have an account?{" "}
               <Link
