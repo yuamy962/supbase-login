@@ -5,12 +5,16 @@ import { type NextRequest } from "next/server";
 export async function GET(request: NextRequest) {
   const supabase = await createClient();
   const next = request.nextUrl.searchParams.get("next") ?? "/protected";
-  const origin = request.nextUrl.origin;
+
+  // 这里使用环境变量配置站点 URL，线上环境请在 .env / Vercel 中设置
+  // 例如：NEXT_PUBLIC_SITE_URL=https://your-domain.com
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ?? request.nextUrl.origin;
 
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "github",
     options: {
-      redirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}`,
+      redirectTo: `${siteUrl}/auth/callback?next=${encodeURIComponent(next)}`,
       skipBrowserRedirect: true,
     },
   });
